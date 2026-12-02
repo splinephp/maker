@@ -9,7 +9,7 @@ behaviour may change in any minor release.
 
 ## [Unreleased]
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-02
 
 Initial public release. Requires PHP 8.4, Doctrine ORM 3 and Symfony 8
 components. Install it as a development dependency.
