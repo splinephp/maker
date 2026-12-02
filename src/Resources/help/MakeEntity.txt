@@ -1,0 +1,23 @@
+The <info>%command.name%</info> command creates or updates an entity and repository class.
+
+<info>php %command.full_name% BlogPost</info>
+
+If the argument is missing, the command will ask for the entity class name interactively.
+
+A new entity's table is named after the class. To use another name, answer the question
+or pass it:
+
+<info>php %command.full_name% BlogPost --table=blog_posts</info>
+
+A field that cannot be null can get a default value, on its property and in the database:
+<comment>true</comment> or <comment>false</comment> for a boolean, the name of a case for an enum, and <comment>now</comment> for a
+date and time, which the constructor then creates.
+
+You can also generate all the getter/setter/adder/remover methods
+for the properties of existing entities:
+
+<info>php %command.full_name% --regenerate</info>
+
+You can also *overwrite* any existing methods:
+
+<info>php %command.full_name% --regenerate --overwrite</info>

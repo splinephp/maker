@@ -1,0 +1,67 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Spline Maker — code generators for any project that uses Doctrine ORM.
+ *
+ * Reads `maker.php` from the current directory (or the file given with
+ * --config=path), which returns the settings:
+ *
+ *     return [
+ *         'entity_manager' => $entityManager,   // or a callable returning one
+ *         'namespace'      => 'App',            // optional, default "App"
+ *         'php_cs_fixer'   => __DIR__.'/vendor/bin/php-cs-fixer', // optional
+ *         'link_format'    => 'phpstorm',       // optional
+ *     ];
+ *
+ * See the README for examples.
+ */
+
+use Spline\Maker\Config;
+use Spline\Maker\MakerFactory;
+use Symfony\Component\Console\Application;
+
+// The project's autoloader, not this package's: Composer's vendor/bin proxy
+// passes its path (Composer 2.2+); the fallbacks cover a regular vendor/
+// install and running bin/maker from this repository.
+$classLoader = null;
+foreach ([$GLOBALS['_composer_autoload_path'] ?? null, __DIR__.'/../../../autoload.php', __DIR__.'/../vendor/autoload.php'] as $autoload) {
+    if (null !== $autoload && is_file($autoload)) {
+        $classLoader = require $autoload;
+        break;
+    }
+}
+
+if (null === $classLoader) {
+    fwrite(STDERR, "spline/maker: Composer's vendor/autoload.php was not found. Run composer install first.\n");
+    exit(1);
+}
+
+$configFile = getcwd().'/maker.php';
+foreach ($argv as $i => $arg) {
+    if (str_starts_with($arg, '--config=')) {
+        $configFile = substr($arg, \strlen('--config='));
+        unset($argv[$i]);
+    }
+}
+$_SERVER['argv'] = array_values($argv);
+
+try {
+    $config = Config::fromFile($configFile);
+} catch (Throwable $e) {
+    fwrite(STDERR, 'spline/maker: '.$e->getMessage()."\n");
+    exit(1);
+}
+
+$application = new Application('Spline Maker');
+$application->addCommand(MakerFactory::createEntityCommand(
+    $config->entityManager(),
+    $classLoader,
+    $config->projectDir,
+    $config->namespace,
+    $config->phpCsFixer,
+    $config->linkFormat,
+));
+$application->run();
