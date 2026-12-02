@@ -3,6 +3,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/splinephp/maker/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/splinephp/maker/actions/workflows/ci.yml)
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%208-brightgreen.svg?style=flat-square)](https://phpstan.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen.svg?style=flat-square)](LICENSE)
+[![codecov](https://img.shields.io/codecov/c/github/splinephp/maker?style=flat-square)](https://codecov.io/gh/splinephp/maker)
 
 Framework-independent code generation for Doctrine ORM.
 
