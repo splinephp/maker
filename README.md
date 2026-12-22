@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/spline-logo-white.svg">
+    <img src="docs/images/spline-logo-black.svg" alt="Spline" width="400">
+  </picture>
+</p>
+
 # Spline Maker
 
 [![CI](https://img.shields.io/github/actions/workflow/status/splinephp/maker/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/splinephp/maker/actions/workflows/ci.yml)

@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/spline-logo-white.svg">
+    <img src="images/spline-logo-black.svg" alt="Spline" width="400">
+  </picture>
+</p>
+
 # Spline Maker
 
 Spline Maker generates Doctrine entities and repositories from your terminal. It
